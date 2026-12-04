@@ -47,7 +47,7 @@ h1,h2,h3,p,figure{margin:0}
 [data-section=dark] .btn:hover{color:var(--white)}
 
 /* Header */
-.hdr{position:fixed;inset:0 0 auto 0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px var(--gut);color:var(--white);transition:background .4s var(--ease),color .4s var(--ease),transform .55s var(--ease),padding .4s var(--ease)}
+.hdr{position:fixed;inset:0 0 auto 0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px var(--gut);color:var(--white);transition:background .4s var(--ease),color .4s var(--ease),padding .4s var(--ease)}
 .hdr__logo{position:relative;width:clamp(140px,12vw,180px);display:block}
 .hdr__logo img{width:100%}
 .hdr__logo-n{position:absolute;inset:0;opacity:0;transition:opacity .35s}
@@ -61,7 +61,7 @@ h1,h2,h3,p,figure{margin:0}
 .hdr.is-dark{background:rgba(28,79,160,.94);color:var(--white)}
 .hdr.is-dark .hdr__logo-n{opacity:0}
 .hdr.is-dark .hdr__logo-w{opacity:1}
-.hdr.is-hidden{transform:translateY(-110%)}
+.hdr.is-hidden{transform:translateY(calc(-100% - 48px));pointer-events:none}
 
 /* Hero full-bleed: real HTML text over photo */
 .hero{position:relative;min-height:min(92svh,820px);background:var(--royal);color:var(--white);display:flex;align-items:flex-end;overflow:hidden}
@@ -212,7 +212,10 @@ h1,h2,.services__title,.stat__num{font-feature-settings:"ss01","cv11"}
 .svc__title{letter-spacing:-.03em;font-size:clamp(21px,1.7vw,26px)}
 
 /* Header givré */
-.hdr{transition:background .45s var(--ease),box-shadow .45s var(--ease),color .45s,transform .55s var(--ease),padding .45s}
+.hdr{transition:background .45s var(--ease),box-shadow .45s var(--ease),color .45s,padding .45s}
+@media (prefers-reduced-motion: no-preference){
+  .hdr{transition:background .45s var(--ease),box-shadow .45s var(--ease),color .45s,padding .45s,transform 200ms var(--ease)}
+}
 .hdr.is-scrolled{background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);color:var(--royal);padding-block:12px;box-shadow:0 1px 0 rgba(15,46,102,.08),0 10px 30px rgba(15,46,102,.06)}
 .hdr.is-scrolled .hdr__logo-n{opacity:1}.hdr.is-scrolled .hdr__logo-w{opacity:0}
 
