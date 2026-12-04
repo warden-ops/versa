@@ -14,26 +14,53 @@ if ((navigator.language || '').toLowerCase().startsWith('en')) {
 }
 
 const hdr = $('[data-hdr]');
-let lastY = 0;
-function updateHeader() {
-  const y = window.scrollY;
-  hdr.classList.toggle('is-scrolled', y > 40);
-  if (!reduce) hdr.classList.toggle('is-hidden', y > 500 && y > lastY + 4);
-  if (y < lastY - 4) hdr.classList.remove('is-hidden');
-  lastY = y;
-  if (hdr.classList.contains('is-hidden')) {
-    $$('.nav-drop').forEach((drop) => {
-      const menu = $('.nav-drop__menu', drop);
-      const btn = $('.nav-drop__btn', drop);
-      if (menu && !menu.hidden) {
-        menu.hidden = true;
-        btn?.setAttribute('aria-expanded', 'false');
-      }
-    });
-  }
+const SEUIL = 8;
+const HAUT = 80;
+let lastY = window.scrollY;
+let enteteFrame = false;
+
+function positionScroll() {
+  const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  return Math.min(Math.max(0, window.scrollY), max);
 }
-window.addEventListener('scroll', updateHeader, { passive: true });
-updateHeader();
+
+function menuOuvert() {
+  return $$('.nav-drop__menu').some((menu) => !menu.hidden);
+}
+
+function enteteDoitRester() {
+  return window.scrollY < HAUT || menuOuvert();
+}
+
+function appliquerEntete() {
+  enteteFrame = false;
+  if (!hdr) return;
+  const y = window.scrollY;
+  const pos = positionScroll();
+  hdr.classList.toggle('is-scrolled', y > 40);
+  if (enteteDoitRester()) {
+    hdr.classList.remove('is-hidden');
+    lastY = pos;
+    return;
+  }
+  const dy = pos - lastY;
+  if (dy > SEUIL) hdr.classList.add('is-hidden');
+  else if (dy < -SEUIL) hdr.classList.remove('is-hidden');
+  else return;
+  lastY = pos;
+}
+
+function demanderEntete() {
+  if (enteteFrame) return;
+  enteteFrame = true;
+  requestAnimationFrame(appliquerEntete);
+}
+
+if (hdr) {
+  window.addEventListener('scroll', demanderEntete, { passive: true });
+  hdr.addEventListener('focusin', demanderEntete);
+  appliquerEntete();
+}
 
 $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
   const id = a.getAttribute('href'); const t = id === '#top' ? null : $(id);
@@ -81,6 +108,10 @@ function ouvrirMenu(drop) {
   if (!menu || !btn) return;
   menu.hidden = false;
   btn.setAttribute('aria-expanded', 'true');
+  if (hdr) {
+    hdr.classList.remove('is-hidden');
+    lastY = positionScroll();
+  }
 }
 
 $$('.nav-drop').forEach((drop) => {
