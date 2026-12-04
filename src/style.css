@@ -99,6 +99,7 @@ h1,h2,h3,p,figure{margin:0}
 .svc__list{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:14px;color:var(--slate);font-size:14px}
 .svc__list li{display:flex;gap:10px;align-items:flex-start}
 .svc__list li::before{content:"";flex:none;width:7px;height:7px;margin-top:.55em;border-radius:50%;background:var(--cyan)}
+.svc__list a{color:var(--royal);text-decoration:underline;text-underline-offset:3px}
 
 /* Bold partner band */
 .stat{background:var(--royal);color:var(--white);padding-block:clamp(48px,6vw,88px)}

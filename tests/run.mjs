@@ -38,6 +38,19 @@ function assertBuild(contains = []) {
   for (const pattern of banned) {
     if (pattern.test(blob)) throw new Error(`Destination interdite dans dist : ${pattern}`);
   }
+  if (/hypoth[eé]caire/i.test(blob)) throw new Error('« hypothécaire » encore présent dans dist');
+  if (/commercial mortgage/i.test(blob)) throw new Error('« commercial mortgage » encore présent dans dist');
+  for (const path of files) {
+    if (!path.endsWith('.html')) continue;
+    const html = readFileSync(path, 'utf8');
+    const blocs = [
+      ...(html.match(/<nav\b[\s\S]*?<\/nav>/g) || []),
+      ...(html.match(/<p class="label label--muted">Navigation<\/p>\s*<ul>[\s\S]*?<\/ul>/g) || []),
+    ];
+    for (const bloc of blocs) {
+      if (/Vincent Lacasse/.test(bloc)) throw new Error(`Vincent Lacasse encore dans un menu : ${path}`);
+    }
+  }
   for (const needle of contains) {
     if (!blob.includes(needle)) throw new Error(`Build sans ${needle}`);
   }
