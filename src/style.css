@@ -1,4 +1,5 @@
 /* Versa Capital, accueil simple v2 (punch visuel, structure lean). */
+@import "./fonts/faces.css";
 :root{
   --royal:#1C4FA0; --royal-deep:#173F80; --royal-soft:#EEF3FB; --royal-ink:#0F2E66;
   --cyan:#00A8E8; --white:#FFFFFF; --paper:#F7F8FA; --line:#E2E6EE;

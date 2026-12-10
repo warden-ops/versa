@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 
-const FERME = 'Le formulaire en ligne n’est pas ouvert. Envoyez votre CV à info@versacapital.ca.';
+const FERME = 'Le formulaire en ligne n’est pas ouvert. Envoyez votre CV à jlavoie@groupeversa.ca.';
 const MERCI = 'Merci. Nous avons bien reçu votre envoi.';
 const COLLECT = process.env.COLLECT_URL || 'http://127.0.0.1:5199';
 const MAX = 5 * 1024 * 1024;
@@ -324,10 +324,12 @@ test('les autres pages restent entières', async ({ page }) => {
     const onConsole = (msg) => {
       if (msg.type() !== 'error') return;
       const text = `${msg.text()} ${msg.location()?.url || ''}`;
-      if (/fonts\.(googleapis|gstatic)\.com/i.test(text)) return;
       errors.push(`${path} ${text}`);
     };
     const onPage = (err) => errors.push(`${path} ${err.message}`);
+    const onRequest = (req) => {
+      if (/fonts\.(googleapis|gstatic)\.com/i.test(req.url())) errors.push(`${path} police tierce ${req.url()}`);
+    };
     const onResponse = (res) => {
       if (res.status() < 400) return;
       if (!res.url().startsWith('http://127.0.0.1:5180')) return;
@@ -335,6 +337,7 @@ test('les autres pages restent entières', async ({ page }) => {
     };
     page.on('console', onConsole);
     page.on('pageerror', onPage);
+    page.on('request', onRequest);
     page.on('response', onResponse);
     await page.goto(path);
     await page.waitForFunction(() => window.__ready === true);
@@ -356,6 +359,7 @@ test('les autres pages restent entières', async ({ page }) => {
     }
     page.off('console', onConsole);
     page.off('pageerror', onPage);
+    page.off('request', onRequest);
     page.off('response', onResponse);
     expect(errors).toEqual([]);
     expect(failed).toEqual([]);
