@@ -1,5 +1,8 @@
 /* Versa Capital, accueil premium: header state, hero reveal, staggered reveals, count-up. No libs. */
 import { brancherDemandes } from './demande.js';
+import { brancherTemoins } from './temoins.js';
+
+try { brancherTemoins(); } catch (error) { console.error(error); }
 
 const root = document.documentElement;
 const params = new URLSearchParams(location.search);
