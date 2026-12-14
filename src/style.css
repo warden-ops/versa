@@ -579,3 +579,43 @@ main>.services{border-radius:28px 28px 0 0;margin-top:-28px;box-shadow:0 -24px 5
 .form__done{padding:4px 0;color:var(--ink);font-size:16px;line-height:1.5}
 .form__error{margin:0;color:#8C1D1D;font-size:14px;line-height:1.45}
 .form .btn{--bg:var(--royal);--fg:var(--white)}
+
+/* Bannière témoins (Loi 25). Non modale, au bas de l’écran. */
+.ftr__base{flex-wrap:wrap;gap:10px 24px;align-items:baseline}
+.ftr__base p{min-width:0}
+.ftr__temoins{font:inherit;font-size:inherit;line-height:inherit;color:rgba(255,255,255,.7);background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;border:0;padding:4px 0;min-height:24px;cursor:pointer;transition:background-size .5s var(--ease)}
+.ftr__temoins:hover,.ftr__temoins:focus-visible{background-size:100% 1px}
+.temoins{border:0;padding:0;margin:0;background:transparent;color:inherit;font:inherit;max-width:none;max-height:none;overflow:visible}
+.temoins[open]{position:fixed;z-index:60;top:auto;right:auto;bottom:max(12px, env(safe-area-inset-bottom));left:50%;translate:-50% 0;width:min(1080px, calc(100% - 24px));height:fit-content;margin:0;display:block;background:transparent;border:0;padding:0;overflow:visible}
+.temoins__panel{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"titre actions" "texte actions" "etat actions" "lien actions";column-gap:28px;row-gap:6px;align-items:center;padding:18px 20px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(90deg,var(--cyan),#5B8DEF 50%,var(--royal)) top/100% 4px no-repeat,var(--white);box-shadow:var(--lift);color:var(--ink);max-height:min(46svh, 320px);overflow:auto;overscroll-behavior:contain}
+.temoins__titre{grid-area:titre;margin:0;font-family:var(--f-label);font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;line-height:1.4;color:var(--royal)}
+.temoins__texte{grid-area:texte;margin:0;max-width:68ch;font-size:14.5px;line-height:1.45;color:var(--slate)}
+.temoins__etat{grid-area:etat;margin:0;font-size:13.5px;line-height:1.4;font-weight:600;color:var(--royal-ink)}
+.temoins__etat[hidden]{display:none}
+.temoins__actions{grid-area:actions;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-self:center}
+.temoins__btn{font:inherit;font-size:15px;font-weight:500;line-height:1.2;min-height:44px;min-width:8.75rem;padding:0 16px;border-radius:999px;border:1.5px solid var(--royal);background:var(--white);color:var(--royal);cursor:pointer}
+.temoins__btn:hover{background:var(--royal);color:var(--white)}
+.temoins__politique{grid-area:lien;width:fit-content;color:var(--royal);font-size:14px;line-height:1.4;text-decoration:underline;text-underline-offset:3px}
+html:has(#temoins[open]){scroll-padding-bottom:calc(var(--temoins-h, 180px) + 24px)}
+body:has(#temoins[open]){padding-bottom:calc(var(--temoins-h, 180px) + 28px)}
+body:has(#temoins[open]) .hero__grid{padding-bottom:calc(var(--temoins-h, 180px) + 28px)}
+@media (max-width:900px){
+  body:has(#temoins[open]){padding-bottom:calc(var(--temoins-h, 200px) + 28px)}
+  body:has(#temoins[open]) .call-sticky{bottom:max(16px, env(safe-area-inset-bottom))}
+  body:has(#temoins[open]) .hero:not(.hero--page) .hero__grid{align-items:flex-start;padding-top:208px;padding-bottom:24px}
+  body:has(#temoins[open]) .hero:not(.hero--page) .hero__copy{gap:10px}
+  body:has(#temoins[open]) .hero--page .hero__grid{padding-bottom:calc(var(--temoins-h, 200px) + 28px)}
+  html:has(#temoins[open]){scroll-padding-bottom:calc(var(--temoins-h, 200px) + 28px)}
+}
+@media (max-width:720px){
+  .temoins__panel{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"titre lien" "texte texte" "etat etat" "actions actions";row-gap:8px;padding:12px 14px 12px}
+  .temoins__texte{font-size:14px;line-height:1.35}
+  .temoins__politique{justify-self:end;text-align:right}
+  .temoins__actions{margin-right:124px}
+  .temoins__btn{min-width:0;width:100%}
+}
+@media (forced-colors: active){
+  .temoins__panel{border:1px solid CanvasText;background:Canvas}
+  .temoins__btn{border:1px solid ButtonText;background:ButtonFace;color:ButtonText}
+  .temoins__politique{color:LinkText}
+}
