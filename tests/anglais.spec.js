@@ -20,9 +20,28 @@ test('chaque page annonce sa langue et son équivalent', async ({ page }) => {
     expect(html, pageInfo.path).toContain(`hreflang="en-CA" href="${ORIGIN}${enPath}"`);
     expect(html, pageInfo.path).toContain(`hreflang="x-default" href="${ORIGIN}${frPath}"`);
     expect(html, pageInfo.path).not.toMatch(/forms\.zohopublic/i);
+    expect(html, pageInfo.path).not.toMatch(/fonts\.(googleapis|gstatic)\.com/);
+    const formulairesFinancement = html.match(/<form\b[^>]*\bdata-needs-backend\b[^>]*>/g) || [];
+    for (const balise of formulairesFinancement) {
+      expect(balise, pageInfo.path).toContain('action="mailto:info@versacapital.ca"');
+    }
+    if (html.includes('data-recrutement')) {
+      const debut = html.indexOf('id="candidature"');
+      const fin = html.indexOf('</form>', html.indexOf('data-recrutement'));
+      const bloc = html.slice(debut, fin);
+      expect(bloc, pageInfo.path).toContain('mailto:jlavoie@groupeversa.ca');
+      expect(bloc, pageInfo.path).not.toContain('info@versacapital.ca');
+    }
 
+    const tiers = [];
+    const onRequest = (req) => {
+      if (/fonts\.(googleapis|gstatic)\.com/i.test(req.url())) tiers.push(req.url());
+    };
+    page.on('request', onRequest);
     await page.goto(`${pageInfo.path}?static`);
     await page.waitForFunction(() => window.__ready === true);
+    page.off('request', onRequest);
+    expect(tiers, pageInfo.path).toEqual([]);
     await expect(page).toHaveTitle(pageInfo.title);
     await expect(page.locator('html')).toHaveAttribute('lang', pageInfo.lang === 'en' ? 'en-CA' : 'fr-CA');
     const lang = page.locator('header .lang');
@@ -71,5 +90,5 @@ test('la page carrières anglaise ouvre bientôt, sans URL inventée', async ({ 
   await page.locator('input[name="CV"]').setInputFiles(pdf);
   await page.locator('#consentement').check();
   await page.getByRole('button', { name: 'Submit my application' }).click();
-  await expect(page.locator('[data-status]')).toHaveText('The online form is not open. Email your resume to info@versacapital.ca.');
+  await expect(page.locator('[data-status]')).toHaveText('The online form is not open. Email your resume to jlavoie@groupeversa.ca.');
 });

@@ -21,7 +21,7 @@ const MSG_FR = {
   cvVide: 'Le fichier CV est vide.',
   cvTaille: 'Le CV doit faire 5 Mo ou moins.',
   consentement: 'Cochez la case pour consentir à la collecte de vos renseignements.',
-  ferme: 'Le formulaire en ligne n’est pas ouvert. Envoyez votre CV à info@versacapital.ca.',
+  ferme: 'Le formulaire en ligne n’est pas ouvert. Envoyez votre CV à jlavoie@groupeversa.ca.',
   merci: 'Merci. Nous avons bien reçu votre envoi.',
 };
 
@@ -36,7 +36,7 @@ const MSG_EN = {
   cvVide: 'The resume file is empty.',
   cvTaille: 'The resume must be 5 MB or less.',
   consentement: 'Check the box to consent to the collection of your information.',
-  ferme: 'The online form is not open. Email your resume to info@versacapital.ca.',
+  ferme: 'The online form is not open. Email your resume to jlavoie@groupeversa.ca.',
   merci: 'Thank you. We have received your submission.',
 };
 

@@ -18,7 +18,7 @@ Since 2026-10-14 all images are exported in natural colour (no navy duotone, no 
 
 ## Libraries and fonts
 - GSAP + ScrollTrigger (npm gsap), Lenis (npm lenis), Vite.
-- Inter and Poppins from Google Fonts (SIL Open Font License).
+- Inter (weights 200–700) and Poppins (weight 600), self-hosted woff2 in `src/fonts/` under the SIL Open Font License (`OFL-Inter.txt`, `OFL-Poppins.txt`). The pages do not request Google Fonts.
 
 ## Révision v2 (2026-10-20), photos des secteurs et de Versa Équipements (Pexels License)
 Exportées en 4:3 légères (600 et 1000 px) avec tools/secteurs.py.

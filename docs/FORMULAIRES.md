@@ -79,7 +79,9 @@ Ces boutons ouvrent une page qui a déjà le formulaire ci-dessus. Ils n’ajout
 
 `/carrieres/` et `/en/careers/`. Script `src/recrutement.js`. Bouton « Déposer une candidature » / « Submit an application », ancre `#candidature`.
 
-- Si `VITE_RECRUTEMENT_FORM_URL` est vide au build : le formulaire valide les champs, puis affiche « Le formulaire en ligne n’est pas ouvert. Envoyez votre CV à info@versacapital.ca. » (anglais : « The online form is not open. Email your resume to info@versacapital.ca. »). Aucun `POST`.
-- Si la variable est `https://forms.zohopublic.ca/...` : le navigateur envoie le formulaire en `POST` `multipart/form-data` directement à Zoho Forms (centre Canada). Le workflow `.github/workflows/pages.yml` passe `vars.VITE_RECRUTEMENT_FORM_URL`. Tant que cette variable de dépôt est vide, la publication n’envoie rien à Zoho.
+- Si `VITE_RECRUTEMENT_FORM_URL` est vide au build : le formulaire valide les champs, puis affiche « Le formulaire en ligne n’est pas ouvert. Envoyez votre CV à jlavoie@groupeversa.ca. » (anglais : « The online form is not open. Email your resume to jlavoie@groupeversa.ca. »). Aucun `POST`.
+- Si la variable est `https://forms.zohopublic.ca/...` : le navigateur envoie le formulaire en `POST` `multipart/form-data` directement à Zoho Forms (centre Canada). Le workflow `.github/workflows/pages.yml` passe `vars.VITE_RECRUTEMENT_FORM_URL`. Tant que cette variable de dépôt est vide, la publication n’envoie rien à Zoho. La variable n’est pas renseignée par ce dépôt.
 
-Le courriel `fparent@versacapital.ca` (pages contact et politique de confidentialité) sert aux demandes d’accès, de rectification ou de suppression. Ce n’est pas le formulaire de financement ni celui des candidatures.
+Sur ces deux pages, l’adresse affichée pour une question sur une candidature, le lien `mailto:` à côté du formulaire, le message de repli et la phrase de consentement (accès, rectification ou retrait des renseignements de la candidature) pointent vers `jlavoie@groupeversa.ca`. Le pied de page « Nous joindre » reste `info@versacapital.ca`, comme sur les autres pages : c’est le contact général, pas la destination d’une candidature.
+
+Le courriel `fparent@versacapital.ca` (pages contact et politique de confidentialité) sert aux demandes d’accès, de rectification ou de suppression prévues par la politique. Ce n’est pas le formulaire de financement ni celui des candidatures.

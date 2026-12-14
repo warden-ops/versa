@@ -96,7 +96,7 @@ Si Zoho a mis une autre valeur que `ConsentementLoi25` sur la case, remplacez se
 
 Settings, Email and Notifications, Email, onglet New Record, Configure.
 
-- To : l’adresse choisie par Versa. Le site publie déjà `info@versacapital.ca`.
+- To : `jlavoie@groupeversa.ca`. C’est l’adresse que les pages Carrières affichent pour une candidature.
 - Message : insérer le résumé du formulaire (Non-empty Fields, ou All Fields).
 - **Field Upload Attachments : ne rien ajouter.** C’est cette section qui joint les fichiers téléversés. Sans elle, le CV n’est pas en pièce jointe. Il reste dans Zoho Forms (All Entries), visible par les personnes autorisées.
 - Ne pas ajouter non plus le CV dans les autres pièces jointes.
@@ -172,7 +172,7 @@ Après avoir enregistré la variable, il faut un nouveau build sur `main` (un co
 
 Ce site n’a pas de page de politique. Le pied de page pointe vers `https://versacapital.ca/politique-de-confidentialite/`, un site WordPress qui n’est pas dans ce dépôt. La section ci-dessous n’est donc pas publiée. Elle est prête à coller dans cette politique, sous le titre « Candidatures ».
 
-La politique actuelle nomme Frédéric Parent, `fparent@capital.ca`, 101-110 rue de Singapour, Saint-Augustin-de-Desmaures (Québec) G3A 0P5. Le formulaire de ce site, comme le reste des pages, utilise `info@versacapital.ca`. À confirmer : quelle boîte reçoit les demandes d’accès, de rectification et de retrait.
+La politique actuelle nomme Frédéric Parent, `fparent@capital.ca`, 101-110 rue de Singapour, Saint-Augustin-de-Desmaures (Québec) G3A 0P5. Les pages Carrières indiquent `jlavoie@groupeversa.ca` pour une candidature et pour une demande d’accès, de rectification ou de retrait liée à cette candidature. Les demandes de financement restent à `info@versacapital.ca`.
 
 ```text
 Candidatures
@@ -185,7 +185,7 @@ Ces renseignements sont hébergés au Canada, dans Zoho Forms (centre de donnée
 
 Ils sont conservés 12 mois, puis détruits.
 
-La personne peut demander l’accès, la rectification ou le retrait de ses renseignements en écrivant à info@versacapital.ca. Elle peut aussi écrire au responsable de la protection des renseignements personnels nommé dans la présente politique.
+La personne peut demander l’accès, la rectification ou le retrait de ses renseignements en écrivant à jlavoie@groupeversa.ca. Elle peut aussi écrire au responsable de la protection des renseignements personnels nommé dans la présente politique.
 ```
 
 ## Vérifier
