@@ -30,7 +30,7 @@ Le workflow `.github/workflows/pages.yml` installe les dépendances, lance `npm 
 
 ## Témoins (Loi 25)
 
-La bannière est branchée dans `src/temoins.js` pour toutes les pages qui chargent `src/main.js`. Le français et l’anglais suivent `lang` sur `<html>`. Aucun service externe. Le choix (accepté ou refusé) est enregistré dans `localStorage` sous la clé `versa.temoins`, avec `version`, `choice`, `categories` et `timestamp`. Les catégories non essentielles partent désactivées. Augmenter `VERSION` repose la question.
+La bannière est branchée dans `src/temoins.js` pour toutes les pages qui chargent `src/main.js`. Le français et l’anglais suivent `lang` sur `<html>`. Le texte visible est « Ce site utilise des témoins. » ou « This site uses cookies. », suivi du lien vers la politique, puis Refuser et Accepter. Aucun service externe. Le choix (accepté ou refusé) est enregistré dans `localStorage` sous la clé `versa.temoins`, avec `version`, `choice`, `categories` et `timestamp`. Les catégories non essentielles partent désactivées. Augmenter `VERSION` repose la question.
 
 Un script de mesure ou un pixel ne doit pas être un script exécutable. Il ne se charge qu’après un accord :
 

@@ -63,7 +63,7 @@ test('les 28 formulaires mailto et les pages carrières restent en place', () =>
   for (const path of ['carrieres/index.html', 'en/careers/index.html']) {
     const source = readFileSync(join(root, path), 'utf8');
     expect(source).toContain('src="/src/recrutement.js"');
-    expect(source).toContain('mailto:info@versacapital.ca');
+    expect(source).toContain('mailto:jlavoie@groupeversa.ca');
   }
 });
 
@@ -80,8 +80,9 @@ test('bannière, persistance, pied de page et accès clavier', async ({ page }, 
   await pret(page);
   const dialogue = page.locator('#temoins[open]');
   await expect(dialogue).toBeVisible();
-  await expect(dialogue).toHaveAttribute('aria-labelledby', 'temoins-titre');
-  await expect(dialogue.getByRole('heading', { name: 'Témoins' })).toBeVisible();
+  await expect(dialogue).toHaveAttribute('aria-labelledby', 'temoins-texte');
+  await expect(dialogue.getByRole('heading')).toHaveCount(0);
+  await expect(dialogue.locator('#temoins-texte')).toHaveText('Ce site utilise des témoins.');
   await expect(dialogue.getByRole('button', { name: 'Refuser' })).toBeVisible();
   await expect(dialogue.getByRole('button', { name: 'Accepter' })).toBeVisible();
   await expect(dialogue.getByRole('link', { name: 'Politique de confidentialité', exact: true })).toHaveAttribute('href', '/politique-de-confidentialite/');
@@ -123,19 +124,18 @@ test('bannière, persistance, pied de page et accès clavier', async ({ page }, 
 
   const cta = await boite(page.locator('.hero .btn').first());
   const banniere = await boite(dialogue);
+  expect(banniere.height, 'la barre reste courte').toBeLessThanOrEqual(vue === 'telephone' ? 120 : 64);
   expect(seChevauchent(cta, banniere), 'le bouton du héros ne doit pas passer sous la bannière').toBe(false);
   if (vue === 'telephone') {
     const appel = page.locator('.call-sticky');
     await expect(appel).toBeVisible();
     const appelBoite = await boite(appel);
     const titre = await boite(page.locator('h1'));
+    expect(seChevauchent(appelBoite, banniere), 'Appeler ne doit pas chevaucher la barre').toBe(false);
+    expect(appelBoite.bottom).toBeLessThanOrEqual(banniere.y + 1);
     expect(seChevauchent(titre, banniere), 'le titre ne doit pas passer sous la bannière').toBe(false);
     expect(seChevauchent(titre, appelBoite), 'Appeler ne doit pas couvrir le titre').toBe(false);
     expect(seChevauchent(cta, appelBoite), 'Appeler ne doit pas couvrir le bouton du héros').toBe(false);
-    const contenu = page.locator('.temoins__titre, .temoins__texte, .temoins__btn, .temoins__politique');
-    for (let i = 0; i < await contenu.count(); i += 1) {
-      expect(seChevauchent(appelBoite, await boite(contenu.nth(i))), 'Appeler ne doit pas couvrir le texte de la bannière').toBe(false);
-    }
   }
 
   await page.screenshot({ path: join(artifacts, `temoins-fr-${vue}.png`) });
@@ -149,7 +149,7 @@ test('bannière, persistance, pied de page et accès clavier', async ({ page }, 
   expect(seChevauchent(await boite(envoyerOuvert), await boite(page.locator('#temoins[open]')))).toBe(false);
   await page.goto('/carrieres/?static');
   await pret(page);
-  await expect(page.locator('[data-repli]')).toContainText('info@versacapital.ca');
+  await expect(page.locator('[data-repli]')).toContainText('jlavoie@groupeversa.ca');
   await expect(page.locator('#temoins[open]')).toBeVisible();
 
   await page.goto('/?static');
@@ -181,7 +181,7 @@ test('bannière, persistance, pied de page et accès clavier', async ({ page }, 
 
   await page.getByRole('button', { name: 'Gestion des témoins' }).click();
   await expect(page.locator('#temoins[open]')).toBeVisible();
-  await expect(page.locator('#temoins-etat')).toHaveText('Choix enregistré : refusé.');
+  await expect(page.locator('#temoins-texte')).toHaveText('Ce site utilise des témoins.');
   await page.locator('#temoins').getByRole('button', { name: 'Accepter' }).click();
   await expect(page.locator('#temoins[open]')).toHaveCount(0);
   const accepte = await page.evaluate((cle) => JSON.parse(localStorage.getItem(cle)), CLE);
@@ -203,18 +203,23 @@ test('bannière, persistance, pied de page et accès clavier', async ({ page }, 
   await pret(page);
   const en = page.locator('#temoins[open]');
   await expect(en).toBeVisible();
-  await expect(en.getByRole('heading', { name: 'Cookies' })).toBeVisible();
+  await expect(en.getByRole('heading')).toHaveCount(0);
+  await expect(en.locator('#temoins-texte')).toHaveText('This site uses cookies.');
   await expect(en.getByRole('button', { name: 'Decline' })).toBeVisible();
   await expect(en.getByRole('button', { name: 'Accept' })).toBeVisible();
   await expect(en.getByRole('link', { name: 'Privacy policy', exact: true })).toHaveAttribute('href', '/en/privacy-policy/');
   const ctaEn = await boite(page.locator('.hero .btn').first());
   const banniereEn = await boite(en);
+  expect(banniereEn.height).toBeLessThanOrEqual(vue === 'telephone' ? 120 : 64);
   expect(seChevauchent(ctaEn, banniereEn)).toBe(false);
   if (vue === 'telephone') {
     const titreEn = await boite(page.locator('h1'));
     const appelEn = await boite(page.locator('.call-sticky'));
+    expect(seChevauchent(appelEn, banniereEn), 'Call ne doit pas chevaucher la barre').toBe(false);
+    expect(appelEn.bottom).toBeLessThanOrEqual(banniereEn.y + 1);
     expect(seChevauchent(titreEn, banniereEn)).toBe(false);
     expect(seChevauchent(titreEn, appelEn)).toBe(false);
+    expect(seChevauchent(ctaEn, appelEn)).toBe(false);
   }
   await page.screenshot({ path: join(artifacts, `temoins-en-${vue}.png`) });
   await page.keyboard.press('Escape');

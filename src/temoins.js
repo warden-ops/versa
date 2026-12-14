@@ -26,28 +26,22 @@ export const CATEGORIES = ['analytics'];
 
 const TEXTES = {
   fr: {
-    titre: 'Témoins',
-    texte: 'Aucun témoin n’est déposé pour le moment. Les témoins non essentiels (mesure d’audience) restent désactivés sans votre accord. Ce choix est conservé dans ce navigateur et peut être modifié en tout temps.',
+    texte: 'Ce site utilise des témoins.',
     refuser: 'Refuser',
     accepter: 'Accepter',
     politique: 'Politique de confidentialité',
     politiqueHref: '/politique-de-confidentialite/',
     pied: 'Gestion des témoins',
-    etatAccepte: 'Choix enregistré : accepté.',
-    etatRefuse: 'Choix enregistré : refusé.',
     annonceAccepte: 'Témoins non essentiels acceptés.',
     annonceRefuse: 'Témoins non essentiels refusés.',
   },
   en: {
-    titre: 'Cookies',
-    texte: 'No cookies are set right now. Non-essential cookies (audience measurement) stay off without your agreement. This choice is saved in this browser and can be changed at any time.',
+    texte: 'This site uses cookies.',
     refuser: 'Decline',
     accepter: 'Accept',
     politique: 'Privacy policy',
     politiqueHref: '/en/privacy-policy/',
     pied: 'Cookie settings',
-    etatAccepte: 'Saved choice: accepted.',
-    etatRefuse: 'Saved choice: declined.',
     annonceAccepte: 'Non-essential cookies accepted.',
     annonceRefuse: 'Non-essential cookies declined.',
   },
@@ -154,26 +148,15 @@ export function brancherTemoins() {
   dialogue.id = 'temoins';
   dialogue.className = 'temoins';
   dialogue.tabIndex = -1;
-  dialogue.setAttribute('aria-labelledby', 'temoins-titre');
-  dialogue.setAttribute('aria-describedby', 'temoins-texte');
+  dialogue.setAttribute('aria-labelledby', 'temoins-texte');
 
   const panel = document.createElement('div');
   panel.className = 'temoins__panel';
-
-  const titre = document.createElement('h2');
-  titre.id = 'temoins-titre';
-  titre.className = 'temoins__titre';
-  titre.textContent = t.titre;
 
   const texte = document.createElement('p');
   texte.id = 'temoins-texte';
   texte.className = 'temoins__texte';
   texte.textContent = t.texte;
-
-  const etat = document.createElement('p');
-  etat.id = 'temoins-etat';
-  etat.className = 'temoins__etat';
-  etat.hidden = true;
 
   const actions = document.createElement('div');
   actions.className = 'temoins__actions';
@@ -196,7 +179,7 @@ export function brancherTemoins() {
   politique.textContent = t.politique;
 
   actions.append(refuser, accepter);
-  panel.append(titre, texte, etat, actions, politique);
+  panel.append(texte, politique, actions);
   dialogue.append(panel);
 
   const annonce = document.createElement('p');
@@ -205,22 +188,8 @@ export function brancherTemoins() {
 
   let invocateur = null;
 
-  function majEtat() {
-    const record = lire();
-    if (!record) {
-      etat.hidden = true;
-      etat.textContent = '';
-      dialogue.setAttribute('aria-describedby', 'temoins-texte');
-      return;
-    }
-    etat.hidden = false;
-    etat.textContent = record.choice === 'accepted' ? t.etatAccepte : t.etatRefuse;
-    dialogue.setAttribute('aria-describedby', 'temoins-texte temoins-etat');
-  }
-
   function ouvrir(depuis) {
     invocateur = depuis && depuis.isConnected ? depuis : null;
-    majEtat();
     const y = window.scrollY;
     if (!dialogue.open) {
       if (typeof dialogue.show === 'function') dialogue.show();
